@@ -1,0 +1,134 @@
+{
+  "admin": {
+    "loginName": "shibila",
+    "loginpassword": "shi12345"
+  },
+  "menus": [
+    {
+      "id": "5092",
+      "image": "https://png.pngtree.com/png-clipart/20250416/original/pngtree-crispy-loaded-fries-with-fresh-herbs-and-cheddar-cheese-png-image_20734976.png",
+      "productName": "loaded fries",
+      "description": "dynamic loadedfries",
+      "productPrice": "250"
+    },
+    {
+      "id": "8fb0",
+      "image": "https://png.pngtree.com/png-clipart/20240508/original/pngtree-club-sandwich-concepts-png-image_15034522.png",
+      "productName": "sadwich",
+      "description": "spicy sandwich",
+      "productPrice": "160"
+    },
+    {
+      "id": "9814",
+      "image": "https://png.pngtree.com/png-vector/20240430/ourmid/pngtree-a-taco-filled-with-grilled-meat-shredded-cheese-sliced-bell-peppers-png-image_12343400.png",
+      "productName": "Taco bell",
+      "description": "taco bell",
+      "productPrice": "230"
+    },
+    {
+      "id": "3210",
+      "image": "https://www.mumbailive.com/images/media/images/images_1561099988288_Crispy_Veg_Jumboking__INR_45_on_a_Tuesday_.png",
+      "productName": "Jumbo king",
+      "description": "jumbo king",
+      "productPrice": "250"
+    },
+    {
+      "id": "829a",
+      "image": "https://www.pngall.com/wp-content/uploads/2/Subway-PNG-Free-Image.png",
+      "productName": "Subway",
+      "description": "subway",
+      "productPrice": "185"
+    },
+    {
+      "id": "03df",
+      "image": "https://i.pinimg.com/736x/df/d1/18/dfd11899c2f2a267e3f299b1b275afff.jpg",
+      "productName": "Pizza Hut",
+      "description": "singapore  pizza hut",
+      "productPrice": "320"
+    },
+    {
+      "id": "551c",
+      "image": "https://www.vhv.rs/dpng/d/514-5148830_mcdonald-fries-png-most-yummy-food-ever-transparent.png",
+      "productName": "MC Donalds",
+      "description": "pepper way",
+      "productPrice": "250"
+    },
+    {
+      "id": "4104",
+      "image": "https://t4.ftcdn.net/jpg/07/54/11/75/360_F_754117598_5iYmEJVJR2XasVgsu2dgLmoXyRgs55ll.jpg",
+      "productName": "chow mein",
+      "description": "spicy chow mein",
+      "productPrice": "260"
+    },
+    {
+      "id": "31ae",
+      "image": "https://static.vecteezy.com/system/resources/thumbnails/066/897/429/small/steamed-dumplings-with-spicy-dipping-sauce-on-a-wooden-plate-transparent-image-png.png",
+      "productName": "piripiri mommous",
+      "description": "spicy piripiri mommous",
+      "productPrice": "100"
+    },
+    {
+      "id": "a995",
+      "image": "https://png.pngtree.com/png-clipart/20231202/original/pngtree-fried-chicken-nuggets-with-crispy-png-image_13755586.png",
+      "productName": "Nuggets",
+      "description": "spicy Nuggets",
+      "productPrice": "250"
+    },
+    {
+      "id": "a6ce",
+      "image": "https://png.pngtree.com/png-clipart/20250119/original/pngtree-spiced-vegetable-puff-on-transparent-background-png-image_19999316.png",
+      "productName": "Puff",
+      "description": "vegitable puffs",
+      "productPrice": "160"
+    },
+    {
+      "id": "aa40",
+      "image": "https://static.vecteezy.com/system/resources/thumbnails/047/830/656/small/fresh-chicken-wrap-with-vegetables-on-a-white-background-healthy-and-delicious-street-food-perfect-for-lunch-or-dinner-png.png",
+      "productName": "Chicken Roll",
+      "description": "Chicken Roll",
+      "productPrice": "190"
+    }
+  ],
+  "users": [
+    {
+      "id": "9267",
+      "name": "shibila",
+      "email": "shibila@gmail.com",
+      "password": "1234"
+    },
+    {
+      "id": "af63",
+      "name": "amal",
+      "email": "amal@gmail.com",
+      "password": "12345"
+    },
+    {
+      "id": "c447",
+      "name": "shamal",
+      "email": "shamal@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "4dfc",
+      "name": "rifad",
+      "email": "rifad@gmail.com",
+      "password": "Rifad123"
+    }
+  ],
+  "cstmrName": [
+    {
+      "id": "3797",
+      "cstmrName": "s",
+      "cstmrEmail": "shibila@gmail.com",
+      "cstmrNo": "9876543210",
+      "cstmrMsg": "goooooooooooood"
+    },
+    {
+      "id": "bff2",
+      "cstmrName": "fathima shibila ",
+      "cstmrEmail": "shibila@gmail.com",
+      "cstmrNo": "98766543210",
+      "cstmrMsg": "Delicious"
+    }
+  ]
+}

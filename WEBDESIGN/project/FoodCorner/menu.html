@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="./style1.css">
+</head>
+
+<body>
+
+  <section class="navbar">
+    <div class="logo">Yummy<b>Co</b>rner</div>
+    <ul class="navigation">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menus</a></li>
+      <li><a href="./About.html">About US</a></li>
+
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+
+
+  </section>
+
+  <section>
+    <h1 class="title">Our Food Menu</h1>
+
+    <div class="menu-section">
+
+
+    </div>
+
+
+  </section>
+  <script>
+    async function getFoodItems() {
+      let response = await fetch("http://localhost:3000/menus");
+      let menuItems = await response.json();
+      let menuSection = document.querySelector(".menu-section");
+      menuItems.forEach(products => {
+        let foodImg = products.image;
+        let foodName = products.productName;
+        let foodDes = products.description;
+        let foodPrice = products.productPrice;
+        menuSection.innerHTML = menuSection.innerHTML + `<div class="menu-box">
+        <img src="${foodImg}" alt="${foodDes}">
+        <h3>${foodName}</h3>
+        <p>${foodDes}</p>
+        <h1>Rs. ${foodPrice} </h1>
+        <button>Order Now</button>
+      </div>`
+
+
+      });
+
+
+    }
+    getFoodItems();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent{
+            background-color: red;
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            /* in row */
+            justify-content:space-around; 
+            /* in columns */
+            align-content:space-around;
+            gap: 10px;
+
+        }
+        .one{
+            background-color: aliceblue;
+            border:2px solid black;
+            width: 60px;
+            height: 30px;
+            align-content: center;
+            padding: 40px;
+        }
+        
+        
+    </style>
+</head>
+<body >
+  <div class="parent">
+        <div class="one">one</div>
+        <div class="one">two</div>
+        <div class="one">three</div>
+        <div class="one">four</div>
+        <div class="one">five</div>
+        <div class="one">six</div>
+ </div>
+</body>
+</html>

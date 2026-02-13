@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #add-items input {
+      width: 60vw;
+      height: 50px;
+      color: white;
+      background-color: black;
+
+    }
+
+    #add-items input::placeholder {
+      color: aliceblue;
+      text-align: center;
+    }
+
+    #admin-table {
+      /* border-collapse: collapse; */
+      border: 2px solid black;
+      width: 60vw;
+      color: aliceblue;
+      background-color: black;
+
+    }
+
+    button {
+      background-color: orange;
+    }
+
+    th,
+    td {
+      border: 2px solid black;
+      padding: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <form id="add-items">
+
+    <input type="text" name="itemImg" placeholder="provide img url"><br>
+    <input type="text" name="itemName" placeholder=" Enter item name"><br>
+    <input type="text" name="itemDes" placeholder="enter the description"><br>
+    <input type="text" name="itemPrice" placeholder="enter the price"><br>
+    <button>Add</button>
+
+  </form>
+
+  <section id="menu-table" style="visibility: collapse">
+    <table id="admin-table">
+      <tr>
+        <th>id</th>
+        <th>name</th>
+        <th>price</th>
+        <th>remove</th>
+      </tr>
+    </table>
+
+  </section>
+  <button id="show-table">show menu table</button>
+  <!-- ...........................feedback......................... -->
+  <section id="feedback-container" style="visibility: collapse">
+
+    <table id="feedback-table">
+      <tr>
+        <th>id</th>
+        <th>name</th>
+        <th>email</th>
+        <th>phoneNo</th>
+        <th>feedback</th>
+        <th>remove</th>
+
+      </tr>
+
+
+
+    </table>
+
+  </section>
+  <button id="show-feedback">show Feedback</button>
+  <script>
+    let addItems = document.querySelector("#add-items")
+    addItems.addEventListener("submit", async (e) => {
+      e.preventDefault()
+      let img = e.target.itemImg.value;
+      let name = e.target.itemName.value;
+      let des = e.target.itemDes.value;
+      let price = e.target.itemPrice.value;
+      let foodMenus = {
+        image: img,
+        productName: name,
+        description: des,
+        productPrice: price
+
+
+      }
+      await fetch("http://localhost:3000/menus", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(foodMenus)
+
+      })
+
+    })
+    // ................................rmv itm....................
+    let rmvItem = document.querySelector("#show-table")
+    let tableSection = document.querySelector("#menu-table")
+    let itemTable = document.createElement("table")
+
+    rmvItem.addEventListener("click", async (e) => {
+      tableSection.style.visibility = "visible"
+      let response = await fetch("http://localhost:3000/menus")
+      let eachItems = await response.json();
+      console.log(eachItems);
+
+      let table = document.querySelector("#admin-table")
+      eachItems.forEach(item => {
+        table.innerHTML = table.innerHTML + `<tr><td>${item.id}</td><td>${item.productName}</td><td>${item.productPrice}</td><td><button onclick="removeItem('${item.id}')">remove</button></td></tr>`
+      });
+      console.log(table);
+
+    })
+    async function removeItem(item) {
+      await fetch(`http://localhost:3000/menus/${item}`, { method: "DELETE" })
+
+    }
+    // ................................feedback........................
+    let feedback = document.querySelector("#show-feedback")
+    feedback.addEventListener("click", async (e) => {
+      let response = await fetch(`http://localhost:3000/cstmrName`);  //getitem
+      let fetchedData = await response.json()
+      fetchedData.forEach((data, i) => {
+        let cstmrId = data.id
+        let name = data.cstmrName
+        let email = data.cstmrEmail
+        let phoneNo = data.cstmrNo
+        let msg = data.cstmrMsg
+        console.log(name, email, phoneNo, msg, cstmrId);
+        const feedbackContainer = document.querySelector("#feedback-container")
+        console.log(feedbackContainer);
+        const feedbackTable = document.querySelector("#feedback-table")
+        feedbackTable.innerHTML += ` <tr>
+            <td>${cstmrId}</td>
+            <td>${name}</td>
+            <td>${email}</td>
+            <td>${phoneNo}</td>
+            <td>${msg}</td>
+            <td><button onclick="removeFeedback('${cstmrId}')">remove feedback</button></td>
+          </tr>`
+
+        // console.log(feedbackContainer);
+        feedbackContainer.style.visibility = "visible";
+        e.target.textContent = "hide feedback"
+
+
+      });
+
+    })
+   
+     async function removeFeedback(getid){
+      console.log(getid);
+      
+      await fetch(`http://localhost:3000/cstmrName/${getid}`,{
+        method:"DELETE"
+
+      })
+     }
+
+
+  </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      
+      #signin-container{
+       display:flex;
+      }
+        #signup {
+  background: #ffffff;
+  padding: 25px;
+  width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#signup h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#signup input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+#signup input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+#signup button {
+  width: 100%;
+  padding: 10px;
+  background: orange;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#signup button:hover {
+  background: rgb(209, 203, 191);
+}
+    </style>
+</head>
+<body>
+  <div class="signin-container">
+
+    <form id="signup">
+      <input type="text" name="userName"  placeholder="userName">
+      <input type="email"  name="signupEmail" placeholder="email">
+      <input type="password" name="signPass"  placeholder="Password">
+      <input type="password" name=cnfrmPass  placeholder="cnfrmpassword">
+      <button>signup</button>
+    </form>
+  </div>
+    <script>
+        let signup=document.querySelector("#signup");
+         signup.addEventListener("submit",async (e)=>{
+            e.preventDefault()
+            let name=e.target.userName.value;
+            let email=e.target.signupEmail.value;
+            let pass=e.target.signPass.value;
+            let cnfrmpass=e.target.cnfrmPass.value;
+            
+            if(!name||!email||!pass||!cnfrmpass){
+                alert("failed ,fill the all given data ")
+                return;
+            }
+            
+            if(pass!=cnfrmpass){
+                alert("password is incorrect")
+                return;
+            }
+            let newuser={
+                name:name,
+                email:email,
+                password:pass
+            }
+            let response=await fetch("http://localhost:3000/users",{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify(newuser)
+            })
+
+
+            window.location.href="signin.html"
+            
+         })
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+  <header>
+    <section class="navbar">
+      <div class="logo">Yummy<b>Co</b>rner</div>
+      <ul class="navigation">
+        <li><a href="index">Home</a></li>
+        <li><a href="menu.html">Menus</a></li>
+        <li><a href="./About.html">About US</a></li>
+
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="./adminlogin.html">Admin</a></li>
+
+      </ul>
+      <form id="signout-btn">
+        <div class="buttons">
+        <button id="btn1" class="btn">Logout</button>
+        <!-- <button  class="btn">signup</button> -->
+
+
+      </div>
+      </form>
+
+    </section>
+
+  </header>
+
+  <main>
+
+    <section class="index-section">
+      <div class="container">
+        <div class="left-section">
+          <h1>Order you BestFood <br>Anytime</h1>
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aut, obcaecati? <br> Id nihil illo non dolorum
+            reprehenderit quo, mollitia soluta totam officiis <br>
+            accusantium minus quos ipsam libero eum molestiae. Totam, facilis.</p>
+          <button>Explore Food</button>
+          <div class="right-section">
+            <img src="./fries.png" class="right-section-img">
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <section class="about">
+    <div>
+
+      <h2>About Us</h2>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita asperiores delectus dolor, qui voluptas,
+        doloremque quia accusamus natus ipsa debitis, perspiciatis voluptates iure vitae? Saepe distinctio nostrum
+        provident minima ad!
+        Mollitia exercitationem veniam veritatis neque pariatur labore, voluptatum laudantium enim, saepe, recusandae
+        omnis possimus odio commodi quidem quod quae expedita placeat deleniti. Eos incidunt illo eveniet, laboriosam
+        qui non accusantium.
+        Autem dolorum fugit ea doloribus nisi harum quam aliquam impedit perspiciatis officia. Quibusdam quaerat ipsam
+        tempore inventore sunt quisquam explicabo suscipit necessitatibus non nisi velit, modi molestias autem a earum?
+
+      </p>
+
+
+      <div class="right-section1">
+        <img src="./IMG_9274[1].JPG" class="right-section-img">
+      </div>
+    </div>
+
+
+
+  </section>
+  <section>
+
+
+
+    <h1 class="title">Our Food Menu</h1>
+
+    <div class="menu-section">
+
+      
+      </div>
+
+
+
+
+  </section>
+  
+   <section>
+    <div class="contact-container">
+      <div class="contact-box">
+        <h1>contact Us</h1>
+       <form id="add-msg">
+         <input type="text" id="name" name="nameMsg" placeholder="enter your Name" required><br>
+        <input type="email" id="email" name="emailMsg" placeholder="enter your Email" required><br>
+        <input type="number" id="phone" name="numberMsg" placeholder=" enter your Phone Number"><br>
+        <textarea  name="sendMsg" placeholder="send your Message" required ></textarea><br>
+        <button >submit</button>
+       </form>
+      </div>
+
+    </div>
+  </section>
+  <script>
+    // ............................check login....................
+    let signout= document.querySelector("#signout-btn");
+    signout.addEventListener("submit", (e) => {
+
+      localStorage.removeItem("Islogin")
+    })
+    let Islogin = localStorage.getItem("Islogin")
+    if (!Islogin) {
+      window.location.href = "signin.html";
+    }
+   
+   
+    // ...........................add item...........................
+    async function getFoodItems() {
+      let response = await fetch("http://localhost:3000/menus");
+      let menuItems = await response.json();
+      let menuSection = document.querySelector(".menu-section");
+      menuItems.forEach(products => {
+        let foodImg = products.image;
+        let foodName = products.productName;
+        let foodDes = products.description;
+        let foodPrice = products.productPrice;
+        menuSection.innerHTML = menuSection.innerHTML + `<div class="menu-box">
+        <img src="${foodImg}" alt="${foodDes}">
+        <h3>${foodName}</h3>
+        <p>${foodDes}</p>
+        <h1>Rs. ${foodPrice} </h1>
+        <button>Order Now</button>
+      </div>`
+
+
+      });
+
+
+    }
+    getFoodItems();
+    
+
+
+  </script>
+
+</body>
+
+</html>

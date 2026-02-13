@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    
+    #signin {
+  background: #ffffff;
+  width: 300px;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+#signin h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+#signin input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#signin input:focus {
+  outline: none;
+  border-color: #c18730;
+}
+
+#signin button {
+  width: 100%;
+  padding: 10px;
+  background: orange;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#signin button:hover {
+  background:rgb(173, 168, 159);
+}
+
+.signup-link {
+  margin-top: 15px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+    
+  </style>
+</head>
+<body>
+ <form id="signin">
+   <input type="text" name="userName" placeholder="userneme">
+    <input type="password" name="password" placeholder="Password">
+    <button type="submit">submit</button>
+ </form>
+ <a href="./signup.html">signup</a>
+</body>
+<script>
+  let signin=document.querySelector("#signin");
+  signin.addEventListener("submit",async(e)=>{
+    e.preventDefault()
+    let userName=e.target.userName.value;
+    let password=e.target.password.value;
+     
+    if(!userName||!password){
+      alert("failed ,fill the all given data")
+      return;
+    }
+    let response=await fetch("http://localhost:3000/users")
+    let users=await response.json()
+     let checkLogin=0
+    users.forEach(user => {
+      if (user.name==userName&&user.password==password){
+        console.log("successful");
+        localStorage.setItem("Islogin",true)
+        let check=localStorage.getItem("Islogin")
+        checkLogin=1
+        console.log ("successsful");        
+         window.location.href="index.html"
+      }
+      if(checkLogin==0){
+        
+        localStorage.removeItem("Islogin")
+
+      }
+  
+      
+    });
+
+
+
+  })
+</script>
+</html>

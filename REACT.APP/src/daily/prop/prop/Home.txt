@@ -1,0 +1,22 @@
+import React from 'react'
+
+function Home({ brand,model,year,fuelType,transmission, seatingCapacity, price,mileage,img}) {
+   
+    
+  return (
+        
+      <div>
+      <h1>{model}</h1>
+       <img src={img}  />
+        <h1>{brand}</h1>
+        <h3><span>YEAR:</span>{year}</h3>
+        <h3><span>FUELTYPE:</span>  {fuelType}</h3>
+        <h3><span>TRANSMISSION:</span>{transmission}</h3>
+        <h3><span>SEATINGCAPACITY:</span>{seatingCapacity}</h3>
+        <h3><span>PRICE</span>{price}</h3>
+        <h3><span>MILLAGE:</span>{mileage}</h3>
+    </div>
+  )
+}
+
+export default Home
